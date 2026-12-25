@@ -1,0 +1,7 @@
+.env
+cloud-data/
+node_modules/
+dist/
+.vercel/
+__pycache__/
+*.sqlite3

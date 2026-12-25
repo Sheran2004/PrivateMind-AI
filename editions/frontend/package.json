@@ -1,0 +1,1 @@
+{"name":"privatemind-editions","version":"0.3.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build && node scripts/make-sw.mjs","preview":"vite preview"},"dependencies":{"@mlc-ai/web-llm":"0.2.89"},"devDependencies":{"vite":"^6.4.1"}}

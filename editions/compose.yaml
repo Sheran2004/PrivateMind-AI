@@ -1,0 +1,40 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      PRIVATEMIND_CLOUD_ORIGIN: https://${PUBLIC_HOST:?Set PUBLIC_HOST in .env}
+      PRIVATEMIND_CLOUD_KEY: ${PRIVATEMIND_CLOUD_KEY:?Set a persistent secret in .env}
+      PRIVATEMIND_CLOUD_MODEL: qwen2.5:1.5b
+      PRIVATEMIND_OLLAMA_URL: http://ollama:11434
+      PRIVATEMIND_MAX_USERS: 100
+    volumes:
+      - cloud-data:/data
+    depends_on:
+      - ollama
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+    volumes:
+      - ollama-models:/root/.ollama
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set PUBLIC_HOST in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - api
+volumes:
+  cloud-data:
+  ollama-models:
+  caddy-data:
+  caddy-config:

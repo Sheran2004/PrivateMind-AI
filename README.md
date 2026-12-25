@@ -2,6 +2,24 @@
 
 Privacy-first offline personal AI workspace built for local inference, encrypted data storage, intelligent document retrieval and user-controlled memory.
 
+## Choose your edition (v0.3.0 beta upgrade)
+
+PrivateMind now has three separate modes. The original v0.2.0 desktop workspace and local portal remain unchanged.
+
+| Edition | AI inference | User setup | Offline |
+|---|---|---|---|
+| Desktop (v0.2.0) | Local Ollama | Python, Ollama and local launcher | Yes, after installation |
+| Browser Offline (beta) | WebLLM, on-device WebGPU | Compatible browser and initial model download | Intended after caching; real offline test pending |
+| Cloud (beta) | Ollama on a hosted server | Sign up with your own email and password | No; internet required |
+
+The new editions share a lightweight interface but do not yet have full desktop feature parity. They use separate storage; a desktop vault password does not automatically work in the other editions. Cloud data is encrypted at rest, not end-to-end encrypted: the server can process it. Existing local data stays local.
+
+- [New editions: setup, deployment, feature matrix, privacy and testing](editions/README.md)
+- [Current desktop portal](https://privatemind-ai.vercel.app)
+- [Desktop v0.2.0 release](https://github.com/Sheran2004/PrivateMind-AI/releases/tag/v0.2.0)
+
+The cloud and browser beta URLs will be added after deployment and verification.
+
 ## Features
 
 - Offline AI conversations using Ollama
