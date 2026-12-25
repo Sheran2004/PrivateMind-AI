@@ -685,7 +685,7 @@ async function deleteHistory(
                 : 'Backend unavailable'}
             </div>
 
-            <small>Version 0.1.0</small>
+            <small>Version 0.2.0</small>
           </div>
         </aside>
       )}
