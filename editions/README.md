@@ -1,3 +1,13 @@
+# Live Edition Links
+
+- [Desktop Portal](https://privatemind-ai.vercel.app)
+- [Browser Offline](https://privatemind-browser.vercel.app)
+- [Cloudflare Cloud Beta](https://privatemind-cloud.sheran-privatemind.workers.dev)
+- [Cloudflare setup and limitations](cloudflare/README.md)
+
+The Docker/Ollama cloud instructions below are an optional
+self-hosted alternative, not the live Cloudflare architecture.
+
 # PrivateMind AI: Cloud and Browser Offline beta
 
 The original desktop project and its public local-first portal are unchanged. These are new, isolated editions sharing one frontend codebase. No desktop database, vault, model, or real user data is included.
@@ -49,7 +59,7 @@ npm run preview -- --host 127.0.0.1
 
 Use the preview URL printed by Vite. Do not use dev mode to verify offline caching. The browser edition does not send prompts to a remote inference API. A hosting provider sees normal website requests, and the initial model provider sees download requests. The origin's JavaScript can access unlocked state, so use a trusted published build.
 
-## Cloud: deploy a separate hosted server
+## Optional self-hosted Cloud: Docker and Ollama
 
 Cloud mode processes prompts and stores encrypted workspaces on the hosted server. Users need only the public HTTPS URL, their own email and their own password. It is NOT offline or end-to-end encrypted.
 
@@ -90,7 +100,7 @@ npm run build
 Remove-Item Env:VITE_EDITION
 ```
 
-Validation performed while preparing this upgrade: 5 cloud API tests passed (including mocked Ollama), 4 JavaScript tests passed (including encrypted backup), both frontend production builds passed. Live hosted Ollama, Docker/HTTPS deployment, actual GPU inference, browser vault UI and offline restart have not been verified. The WebLLM bundle triggers a Vite size warning. No live URLs have been provisioned for the new editions.
+Validation performed while preparing this upgrade: 5 cloud API tests passed (including mocked Ollama), 4 JavaScript tests passed (including encrypted backup), both frontend production builds passed. Live hosted Ollama, Docker/HTTPS deployment, actual GPU inference, browser vault UI and offline restart have not been verified. The WebLLM bundle triggers a Vite size warning. Browser Offline and Cloudflare beta are now deployed. Local browser offline inference and live Cloud functionality were reported working by the developer.
 
 ## Publishing
 

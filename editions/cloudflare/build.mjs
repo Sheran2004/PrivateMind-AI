@@ -1,0 +1,28 @@
+import {cpSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
+import {execSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {join,dirname} from 'node:path';
+const here=dirname(fileURLToPath(import.meta.url));
+const source=join(here,'../frontend'), dest=join(here,'generated');
+if(!existsSync(join(source,'src/main.js')))throw Error('Original editions/frontend not found.');
+rmSync(dest,{recursive:true,force:true});mkdirSync(dest,{recursive:true});
+for(const name of ['src','public','scripts','package.json','package-lock.json','index.html'])cpSync(join(source,name),join(dest,name),{recursive:true});
+const main=join(dest,'src/main.js');let js=readFileSync(main,'utf8');
+function replace(old,next){if(!js.includes(old))throw Error('Expected frontend source not found. Stop: check project version.');js=js.replace(old,next);}
+replace("const mode=cloud?'Cloud':'Browser Offline';","const mode=cloud?'Cloud · Hosted AI Beta':'Browser Offline';");
+replace("form.append(password);","form.append(password);\n  const invite=input('password','Beta invite code (new accounts only)');invite.autocomplete='off';if(cloud){form.append(invite);card.append(element('p','New accounts require a beta invitation. No password reset or email verification is available. Use a unique password.'));}");
+replace("await api(register?'register':'login','POST',{email:email.value,password:password.value});",`const normalized=email.value.trim().toLowerCase();
+      const challenge=await api('auth/salt','POST',{email:normalized});
+      const salt=Uint8Array.from(atob(challenge.salt),c=>c.charCodeAt(0));
+      const enc=new TextEncoder();
+      const base=await crypto.subtle.importKey('raw',enc.encode(password.value),'PBKDF2',false,['deriveBits']);
+      const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,256);
+      const proof=Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,'0')).join('');
+      await api(register?'register':'login','POST',{email:normalized,proof,...(register?{invite:invite.value}:{})});invite.value='';`);
+replace("cloud?'Hosted Ollama':'On-device WebGPU'","cloud?'Cloudflare Workers AI':'On-device WebGPU'");
+replace("root.append(header);","const b=element('a','Browser Offline ↗');b.href='https://privatemind-browser.vercel.app';b.target='_blank';b.rel='noopener noreferrer';header.append(b);root.append(header);");
+writeFileSync(main,js);
+execSync('npm ci --no-audit --no-fund',{cwd:dest,stdio:'inherit'});
+execSync('npm run build',{cwd:dest,stdio:'inherit',env:{...process.env,VITE_EDITION:'cloud'}});
+rmSync(join(dest,'dist/sw.js'),{force:true});
+console.log('Cloudflare static frontend ready.');

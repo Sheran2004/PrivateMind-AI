@@ -2,23 +2,42 @@
 
 Privacy-first offline personal AI workspace built for local inference, encrypted data storage, intelligent document retrieval and user-controlled memory.
 
-## Choose your edition (v0.3.0 beta upgrade)
+## Choose Your Edition
 
-PrivateMind now has three separate modes. The original v0.2.0 desktop workspace and local portal remain unchanged.
+| Edition | AI Runtime | Installation | Offline | Live URL |
+|---|---|---|---|---|
+| Desktop | Local Ollama | Required | Yes | [Open Desktop](https://privatemind-ai.vercel.app) |
+| Browser Offline | WebLLM / Qwen2.5 0.5B | Not required | After initial model download | [Open Browser AI](https://privatemind-browser.vercel.app) |
+| Cloud Beta | Cloudflare Workers AI / Llama 3.1 8B | Not required | No | [Open Cloud AI](https://privatemind-cloud.sheran-privatemind.workers.dev) |
 
-| Edition | AI inference | User setup | Offline |
-|---|---|---|---|
-| Desktop (v0.2.0) | Local Ollama | Python, Ollama and local launcher | Yes, after installation |
-| Browser Offline (beta) | WebLLM, on-device WebGPU | Compatible browser and initial model download | Intended after caching; real offline test pending |
-| Cloud (beta) | Ollama on a hosted server | Sign up with your own email and password | No; internet required |
+### Browser Offline Edition
 
-The new editions share a lightweight interface but do not yet have full desktop feature parity. They use separate storage; a desktop vault password does not automatically work in the other editions. Cloud data is encrypted at rest, not end-to-end encrypted: the server can process it. Existing local data stays local.
+- Runs AI directly inside a compatible WebGPU browser.
+- No Python or Ollama installation required.
+- Initial internet connection required for model downloads.
+- AES-GCM encrypted browser storage.
+- Local offline inference successfully tested.
 
-- [New editions: setup, deployment, feature matrix, privacy and testing](editions/README.md)
-- [Current desktop portal](https://privatemind-ai.vercel.app)
-- [Desktop v0.2.0 release](https://github.com/Sheran2004/PrivateMind-AI/releases/tag/v0.2.0)
+### Cloud Edition
 
-The cloud and browser beta URLs will be added after deployment and verification.
+- Cloudflare Workers backend and Workers AI inference.
+- Cloudflare D1 database.
+- Separate encrypted user workspaces.
+- Individual account registration and login.
+- Invite-based beta registration.
+- 20-account beta capacity.
+- 10 daily chat attempts per user and 50 globally.
+- Hosted inference requires internet connectivity.
+
+Cloud data is encrypted at rest, not end-to-end encrypted.
+Cloudflare processes AI prompts. Full desktop feature parity
+and production security certification are not claimed.
+
+### Documentation
+
+- [Edition comparison and setup](editions/README.md)
+- [Cloudflare deployment guide](editions/cloudflare/README.md)
+- [Desktop release v0.2.0](https://github.com/Sheran2004/PrivateMind-AI/releases/tag/v0.2.0)
 
 ## Features
 
@@ -157,7 +176,7 @@ conversation deletion.
 
 ## Privacy and Limitations
 
-PrivateMind is designed to run locally without external AI APIs.
+The Desktop and Browser Offline editions run inference locally. The optional Cloud edition uses hosted Workers AI.
 
 Internet access is required for initial dependencies and model downloads.
 
@@ -175,9 +194,9 @@ using its current local-server architecture.
 
 ## Project Status
 
-Version: 0.2.0
+Version: 0.3.0 Beta
 
-Local production release candidate.
+Desktop v0.2.0 release retained. Browser Offline and Cloud beta deployed.
 
 ## Developer
 
