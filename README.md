@@ -166,3 +166,38 @@ Local production release candidate.
 Mohammad Sheran Asgar
 
 B.Tech Computer Science and Engineering
+
+## Public local-first portal (experimental)
+
+The v0.2.0 release ZIP predates this portal; use the updated main branch until a new portable release is published.
+
+The optional `web/` static portal is intended for a dedicated Vercel project.
+It embeds the actual local workspace instead of copying the vault UI to the
+public origin. The portal never sends vault passwords, tokens, documents,
+chat content, memories, or API calls to the hosting provider. The local
+backend remains bound to loopback. A compromised portal could still mislead
+users; only approve your own trusted production origin.
+
+1. Import this repository in Vercel. Set Root Directory to `web`, Framework Preset to Other; no build command is needed.
+2. Copy the stable production HTTPS Vercel URL (not a preview URL).
+3. Stop the existing local backend. From the updated project root, use:
+
+```powershell
+$env:PRIVATEMIND_WEB_ORIGIN = "https://YOUR-PROJECT.vercel.app"
+.\.venv311\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8001 --workers 1
+````
+
+Replace the example origin with your exact Vercel production URL, without a
+trailing slash or path. Start Ollama as usual. Open the production URL in a
+supported browser, click Open local workspace and grant loopback permission
+if requested. If the frame is blocked, use Open local tab instead. The
+backend's existing API origin and token protections remain unchanged.
+
+The public shell caches only its own static assets for offline use. The
+local workspace still requires the device's backend, vault, dependencies
+and downloaded AI models. The first visit and asset caching require internet.
+A browser may evict its cache or deny local network access. No cloud AI or
+shared cloud database is supplied. To disable public embedding, remove the
+environment variable and restart the backend.
+
+Public portal browser integration and offline end-to-end testing are pending.

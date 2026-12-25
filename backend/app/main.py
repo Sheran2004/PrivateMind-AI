@@ -1,6 +1,8 @@
 import asyncio
 import psutil
 import logging
+import os
+import re
 
 from fastapi.exceptions import RequestValidationError
 
@@ -313,6 +315,15 @@ FRONTEND_DIRECTORY = (
 )
 
 
+def workspace_frame_policy():
+    # Only explicitly approved, dedicated Vercel origins may embed the UI.
+    # Never grant that origin API CORS access.
+    origin = os.getenv("PRIVATEMIND_WEB_ORIGIN", "").strip()
+    if re.fullmatch(r"https://[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app", origin):
+        return "frame-ancestors " + origin
+    return "frame-ancestors 'none'"
+
+
 @app.get("/workspace", include_in_schema=False)
 def workspace():
 
@@ -332,7 +343,9 @@ def workspace():
     return FileResponse(
         index_path,
         headers={
-            "Cache-Control": "no-store"
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": workspace_frame_policy(),
+            "Referrer-Policy": "no-referrer"
         }
     )
 

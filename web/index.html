@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1119">
+<title>PrivateMind AI · Local Workspace</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="./icon.svg" alt="" width="34" height="34"><strong>PrivateMind AI</strong></a><span class="badge">Local inference</span><a class="download" href="https://github.com/Sheran2004/PrivateMind-AI">Get PrivateMind</a></header>
+<main id="main">
+<section id="intro">
+<p class="kicker">PRIVATE INTELLIGENCE</p>
+<h1>Your AI. Your device.</h1>
+<p>Open the complete PrivateMind workspace from your browser. Conversations, documents, memories and inference stay on your own computer.</p>
+<div class="actions"><button id="connect" type="button">Open local workspace</button><a href="http://127.0.0.1:8001/workspace" target="_blank" rel="noopener noreferrer">Open in local tab ↗</a></div>
+<div class="setup"><h2>First-time setup</h2><ol><li>Get the updated source from GitHub and install Python 3.11 and Ollama. The older v0.2.0 portable ZIP supports the direct local tab only.</li><li>In the extracted folder, open PowerShell and run the updated backend with this website's origin explicitly approved (commands are in the repository README).</li><li>Choose Open local workspace and allow the browser's local connection if prompted.</li></ol><p>When this portal is cached, it can also open offline. Your local backend must remain running. No master password is entered on this portal.</p></div>
+<p id="offline-status" role="status">Checking offline availability…</p>
+</section>
+<section id="panel" hidden>
+<div class="toolbar"><button id="back" type="button">Back to setup</button><p id="connection-status" role="status">Local workspace requested. If it cannot load, start the local backend and check browser permission.</p><a href="http://127.0.0.1:8001/workspace" target="_blank" rel="noopener noreferrer">Open local tab ↗</a></div>
+<iframe id="workspace" title="PrivateMind local workspace" allow="local-network; loopback-network; clipboard-write" referrerpolicy="origin"></iframe>
+</section>
+</main>
+<footer><a href="https://github.com/Sheran2004/PrivateMind-AI">Source code</a><span>v0.2.0 · No cloud inference</span></footer>
+</body>
+</html>
