@@ -1,0 +1,235 @@
+.vault-screen {
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(
+      ellipse at 50% 38%,
+      rgba(45, 212, 191, 0.09),
+      transparent 52%
+    ),
+    #0d131b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 24px 40px;
+  box-sizing: border-box;
+  color: #f1f5f9;
+}
+
+.vault-brand {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.vault-brand-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  background: #143632;
+  color: #2dd4bf;
+  display: grid;
+  place-items: center;
+}
+
+.vault-brand h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+}
+
+.vault-brand p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0;
+}
+
+.vault-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px;
+  border: 1px solid #263440;
+  border-radius: 22px;
+  background: #141e28;
+  box-shadow: 0 24px 80px #00000030;
+}
+
+.vault-lock-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 25px;
+  border-radius: 24px;
+  color: #2dd4bf;
+  background: #143632;
+  border: 1px solid #20514c;
+}
+
+.vault-card h1 {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 28px;
+  letter-spacing: -0.8px;
+  color: #f1f5f9;
+}
+
+.vault-description {
+  text-align: center;
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.vault-card form {
+  width: 100%;
+}
+
+.vault-card label {
+  display: block;
+  text-align: left;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.vault-password-container {
+  display: flex;
+  align-items: center;
+  background: #0d131b;
+  border: 1px solid #334155;
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.vault-password-container:focus-within {
+  border-color: #2dd4bf;
+}
+
+.vault-password-container input {
+  background: transparent;
+  color: #f1f5f9;
+  border: none;
+  outline: none;
+  min-width: 0;
+  width: 100%;
+  padding: 17px 15px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.vault-password-toggle {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #94a3b8;
+  padding: 14px;
+  border: none;
+  cursor: pointer;
+}
+
+.vault-unlock-button {
+  margin-top: 20px;
+  min-height: 52px;
+  width: 100%;
+  border: none;
+  border-radius: 11px;
+  background: #2dd4bf;
+  color: #082b27;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.vault-unlock-button:hover:not(:disabled) {
+  background: #5eead4;
+}
+
+.vault-unlock-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vault-error {
+  margin-top: 15px;
+  padding: 13px;
+  border-radius: 9px;
+  background: #64252b;
+  color: #fecaca;
+  text-align: left;
+  font-size: 13px;
+}
+
+.vault-security-info {
+  margin-top: 27px;
+  padding-top: 22px;
+  border-top: 1px solid #273544;
+  color: #2dd4bf;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+
+.vault-footer {
+  margin: 12px 0 0;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 12px;
+}
+
+.vault-lock-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid #2b4c4a;
+  border-radius: 8px;
+  background: #15332f;
+  color: #5eead4;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.vault-lock-button:hover:not(:disabled) {
+  background: #20504a;
+}
+
+.vault-spinner {
+  animation: vault-spin 0.8s linear infinite;
+}
+
+@keyframes vault-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .vault-brand {
+    top: 20px;
+    left: 20px;
+  }
+
+  .vault-screen {
+    padding-inline: 16px;
+  }
+
+  .vault-card {
+    padding: 25px;
+  }
+
+  .vault-card h1 {
+    font-size: 24px;
+  }
+}
